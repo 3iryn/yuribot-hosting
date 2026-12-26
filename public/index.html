@@ -4,9 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YuriBot</title>
+    <title>YuriBot — GIF Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: #11111b;
+            color: #f5eafa;
+            font-family: system-ui, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 7vw, 4rem);
+            margin: 0;
+            color: #f5a6d5;
+        }
+
+        header p {
+            color: #b9a7c9;
+            font-size: 1.1rem;
+        }
+
+        .subtitle {
+            color: #f5a6d5;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .search {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto 45px;
+            padding: 15px 20px;
+            border: 1px solid #51405e;
+            border-radius: 12px;
+            background: #211b2b;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #f5a6d5;
+        }
+
+        .categories {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            background: #211b2b;
+            border: 1px solid #382b43;
+            border-radius: 16px;
+            padding: 24px;
+            transition: 0.2s;
+        }
+
+        .category:hover {
+            transform: translateY(-4px);
+            border-color: #f5a6d5;
+        }
+
+        .category h2 {
+            margin-top: 0;
+            color: #f5a6d5;
+        }
+
+        .category p {
+            color: #b9a7c9;
+            font-size: 0.9rem;
+        }
+
+        .gif-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .gif-links a {
+            padding: 7px 11px;
+            background: #35283f;
+            color: #f5d6ed;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .gif-links a:hover {
+            background: #a94f89;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 65px;
+            color: #766982;
+            font-size: 0.85rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Haiiiiii :3 this is the site that hosts gifs for yuribot! yuribot was made by discord user 3iryn. message her if you would like to report a gif as AI or if you would like to have your art added :3</h1>
+
+<header>
+    <div class="subtitle">your friendly neighbourhood gif bot</div>
+    <h1>♡ YuriBot</h1>
+    <p>A little library of silly internet things.</p>
+</header>
+
+<input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Search GIF categories..."
+    aria-label="Search GIF categories"
+>
+
+<main class="categories" id="categories"></main>
+
+<footer>
+    Made with ♡ by YuriBot
+    <p>Powered by Cloudflare</p>
+</footer>
+
+<script>
+    // Change the numbers to match your actual GIF counts.
+    const categories = [
+        { name: "Hugs", folder: "hug", count: 100, emoji: "🫂" },
+        { name: "Kisses", folder: "kiss", count: 100, emoji: "💋" },
+        { name: "Headpats", folder: "headpat", count: 100, emoji: "🐾" },
+        { name: "Bites", folder: "bite", count: 100, emoji: "🦷" },
+        { name: "Garlic Bread", folder: "garlicbread", count: 100, emoji: "🥖" },
+        { name: "Ping", folder: "ping", count: 100, emoji: "📡" }
+    ];
+
+    const container = document.getElementById("categories");
+
+    function displayCategories(filter = "") {
+        container.innerHTML = "";
+
+        categories
+            .filter(category =>
+                category.name.toLowerCase().includes(filter.toLowerCase())
+            )
+            .forEach(category => {
+                const card = document.createElement("section");
+                card.className = "category";
+
+                const title = document.createElement("h2");
+                title.textContent = `${category.emoji} ${category.name}`;
+
+                const description = document.createElement("p");
+                description.textContent = `${category.count} GIFs`;
+
+                const links = document.createElement("div");
+                links.className = "gif-links";
+
+                for (let i = 1; i <= category.count; i++) {
+                    const link = document.createElement("a");
+                    link.href = `/${category.folder}/${i}.gif`;
+                    link.textContent = `#${i}`;
+                    link.target = "_blank";
+                    link.rel = "noopener";
+                    links.appendChild(link);
+                }
+
+                card.append(title, description, links);
+                container.appendChild(card);
+            });
+    }
+
+    document.getElementById("search").addEventListener("input", event => {
+        displayCategories(event.target.value);
+    });
+
+    displayCategories();
+</script>
+
 </body>
 </html>
