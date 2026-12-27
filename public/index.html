@@ -79,10 +79,27 @@
 
     <!-- GIF goes here -->
     <div class="gif-section">
-    <h2>GIF OF THE DAY</h2>
+    <h2>GIF SPOTLIGHT</h2>
 
-    <img src="https://yuribot.eirynuwu.workers.dev/gifs/dance/7.gif" alt="Gif of the day">
+    <img id="random-gif" alt="Gif">
 </div>
 
+<script>
+    const categories = [
+        "dance",
+        "spin",
+        "cuddle",
+        "kiss",
+        "headpat",
+        "hug",
+        "boop"
+    ];
+
+    const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+    const randomNumber = Math.floor(Math.random() * 16);
+
+    document.getElementById("random-gif").src =
+        `https://yuribot.eirynuwu.workers.dev/gifs/${randomCategory}/${randomNumber}.gif`;
+</script>
 </body>
 </html>
