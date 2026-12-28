@@ -76,6 +76,22 @@
         a:hover {
           text-decoration: underline;
         }
+        button {
+            margin-top: 16px;
+            padding: 10px 20px;
+            background-color: #2b2d31;
+            color: #ea80ff;
+            border: 1px solid #ea80ff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #ea80ff;
+            color: #2b2d31;
+        }
     </style>
 </head>
 
@@ -88,16 +104,19 @@
 
         Contact Eiryn to report any bugs, missing gifs, suspected AI art, or gifs you would like to add.<br><br>
 
-        Yuribot contains over 300 gifs and counting!<br><br><br>
+        Yuribot contains over 300 gifs and counting!<br>
 
-        <a href="https://discord.com/oauth2/authorize?client_id=1585098821984321558">Install yuribot</a>
+        <button onclick="window.location.href='https://discord.com/oauth2/authorize?client_id=1585098821984321558'">install yuribot</button>
     </p>
 
     <!-- GIF goes here -->
     <div class="gif-section">
     <h2>GIF SPOTLIGHT</h2>
 
-    <img id="random-gif" alt="Gif">
+    <a id="gif-link" href="#" target="_blank">
+        <img id="gif" alt="gif spotlight">
+    </a>
+    <button onclick="location.reload()">New GIF</button>
 </div>
 
 <script>
@@ -113,9 +132,10 @@
 
     const randomCategory = categories[Math.floor(Math.random() * categories.length)];
     const randomNumber = Math.floor(Math.random() * 16);
+    const gifUrl = `https://yuribot.eirynuwu.workers.dev/gifs/${randomCategory}/${randomNumber}.gif`;
 
-    document.getElementById("random-gif").src =
-        `https://yuribot.eirynuwu.workers.dev/gifs/${randomCategory}/${randomNumber}.gif`;
+    document.getElementById("gif").src = gifUrl;
+    document.getElementById("gif-link").href = gifUrl;
 </script>
 </body>
 </html>
